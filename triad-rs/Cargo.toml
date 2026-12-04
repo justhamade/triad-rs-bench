@@ -1,0 +1,23 @@
+[package]
+name = "bench-triad-rs"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+# triad-rs is pinned to one commit of its main branch. To measure another commit, change `rev`.
+# To measure a local checkout (an unmerged branch), run `TRIAD_RS_PATH=/path/to/triad-rs ./run.sh`:
+# run.sh then patches these four crates to that checkout.
+[dependencies]
+tasks = { git = "https://github.com/justhamade/triad-rs", rev = "3c2a76a38534d7dfd8b836d208e71acb4b04bdda" }
+triad-http = { package = "triad-rs-http", git = "https://github.com/justhamade/triad-rs", rev = "3c2a76a38534d7dfd8b836d208e71acb4b04bdda" }
+triad-runtime = { package = "triad-rs-runtime", git = "https://github.com/justhamade/triad-rs", rev = "3c2a76a38534d7dfd8b836d208e71acb4b04bdda" }
+triad-store-postgres = { package = "triad-rs-store-postgres", git = "https://github.com/justhamade/triad-rs", rev = "3c2a76a38534d7dfd8b836d208e71acb4b04bdda" }
+axum = { version = "0.8", default-features = false, features = ["json", "tokio", "http1"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
